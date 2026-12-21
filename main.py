@@ -15,6 +15,8 @@ LINE = 'I Googled "how to text my kid back" and now I\'m subscribed to a fishing
 
 def main() -> None:
     # Gate: UTF-8, one line, 1-160 characters, not only whitespace.
+    # The line is 106 characters, comfortably inside the gate and
+    # short enough to help the byte-size tie-break.
     assert LINE.strip() and 1 <= len(LINE) <= 160 and "\n" not in LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
